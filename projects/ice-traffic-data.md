@@ -2,7 +2,7 @@
 layout: default
 title: Ice-Traffic-Data
 parent: Data & Tools
-nav_order: 8
+nav_order: 34
 ---
 
 # Ice-Traffic-Data
@@ -16,7 +16,7 @@ nav_order: 8
 {% raw %}
 Mobiler Empfang von **C-ITS / ITS-G5 (802.11p)** Verkehrsdaten im Auto – Ampeldaten (SPATEM/MAPEM), Fahrzeugmeldungen (CAM) und Gefahrenmeldungen (DENM) – mit zwei günstigen ESP32-Boards und Anzeige über das iPhone.
 
-> **Status:** Firmware (C5 + C3) und lokaler Decoder bauen/laufen; Decoder mit synthetischen Daten getestet. Hardware (DigiKey) ist bestellt, **echte Funkdaten stehen noch aus**. Auch als Webseite: <https://icepaule.github.io/Ice-Traffic-Data/>. Offene Punkte stehen in [docs/07-offene-punkte.md](https://github.com/icepaule/Ice-Traffic-Data/blob/main/docs/07-offene-punkte.md).
+> **Status (28.11.2026):** Firmware (C5, C3, GPS-LoRa-Knoten) und Decoder laufen auf echter Hardware. Erste **echte ITS-G5-Pakete** wurden empfangen (89 signierte CAM eines Pkw, −89 bis −79 dBm, im Stand). Neu: automatische Abholung des Mitschnitts im Heim-WLAN ([25](https://github.com/icepaule/Ice-Traffic-Data/blob/main/docs/25-automatische-abholung.md)), Dashboard-Anzeige des Auto-Knotens per LoRa und eigener Menüpunkt in Home Assistant. Offene Punkte: [docs/07-offene-punkte.md](https://github.com/icepaule/Ice-Traffic-Data/blob/main/docs/07-offene-punkte.md). Noch offen: ein vollständiger Mitschnitt einer Fahrt (die Fahrt vom 27.11. ging verloren), Upload großer Dateien ungetestet. Auch als Webseite: <https://icepaule.github.io/Ice-Traffic-Data/>
 
 ## Idee in einem Bild
 
@@ -68,6 +68,8 @@ flowchart LR
 | 22 | [Plan und Umsetzung Verbesserungen V1–V9](https://github.com/icepaule/Ice-Traffic-Data/blob/main/docs/22-plan-verbesserungen.md) |
 | 23 | [TEMPUS-Nachfolge, heutige Einsätze, Erweiterungen](https://github.com/icepaule/Ice-Traffic-Data/blob/main/docs/23-tempus-nachfolge-und-erweiterungen.md) |
 | 24 | [Messfahrt 2: Vorbereitung und Checkliste](https://github.com/icepaule/Ice-Traffic-Data/blob/main/docs/24-messfahrt-2-vorbereitung.md) |
+| 25 | [Automatische Abholung des Mitschnitts](https://github.com/icepaule/Ice-Traffic-Data/blob/main/docs/25-automatische-abholung.md) |
+| 26 | [SD-Karte als Mitschnitt-Speicher (Plan)](https://github.com/icepaule/Ice-Traffic-Data/blob/main/docs/26-sd-karte-erweiterung.md) |
 
 ## Quellen
 
