@@ -2,7 +2,7 @@
 layout: default
 title: no-telemetry
 parent: Data & Tools
-nav_order: 40
+nav_order: 48
 ---
 
 # no-telemetry
