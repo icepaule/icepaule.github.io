@@ -2,7 +2,7 @@
 layout: default
 title: Ice-Traffic-Data
 parent: Data & Tools
-nav_order: 20
+nav_order: 22
 ---
 
 # Ice-Traffic-Data
