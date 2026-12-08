@@ -10,7 +10,7 @@ nav_order: 99
 Automated documentation & security scanning status.
 {: .fs-6 .fw-300 }
 
-*Last updated: 2026-12-07 03:03 UTC*
+*Last updated: 2026-12-08 03:04 UTC*
 
 ---
 
@@ -124,13 +124,13 @@ flowchart LR
 
 | Metric | Value |
 |:-------|:------|
-| Last Scan | 2026-12-07 |
+| Last Scan | 2026-12-08 |
 | Repos Scanned | 72 |
 | Clean Repos | 64 |
 | Repos with Findings | 8 |
-| Total Findings | 51 |
+| Total Findings | 55 |
 | Verified Findings | 0 |
-| New Findings (last scan) | 0 |
+| New Findings (last scan) | 4 |
 
 ```mermaid
 pie title Repository Security Status
