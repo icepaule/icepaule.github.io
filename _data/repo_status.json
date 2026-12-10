@@ -289,7 +289,7 @@
   {
     "name": "IceMatrix",
     "description": "",
-    "pushed_at": "2026-08-13T08:25:55Z",
+    "pushed_at": "2026-12-09T13:39:01Z",
     "doc_file": "icematrix.md",
     "status": "curated"
   },
@@ -422,7 +422,7 @@
   {
     "name": "IceSSO",
     "description": "",
-    "pushed_at": "2026-07-31T17:08:43Z",
+    "pushed_at": "2026-12-09T11:45:00Z",
     "doc_file": "icesso.md",
     "status": "auto_updated"
   },

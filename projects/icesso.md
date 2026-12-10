@@ -2,7 +2,7 @@
 layout: default
 title: IceSSO
 parent: Data & Tools
-nav_order: 44
+nav_order: 28
 ---
 
 # IceSSO
@@ -125,7 +125,42 @@ sequenceDiagram
 
 ## 4. Startseite
 
-`start.mpauli.de` (intern-only) = statische Übersicht aller SSO-Dienste (nginx auf LXC200 :8090), als Browser-Startseite + Homarr-Kachel.
+`start.mpauli.de` (intern-only) = statische Übersicht **aller Web-UIs im LAN** (nginx auf LXC200 :8090, Docroot `/opt/joplin/www/index.html`), als Browser-Startseite + Homarr-Kachel „Start · Dienste-Verzeichnis“.
+Stand 09.12.2026: **108 Einträge** in 17 Gruppen, gruppiert nach Auth-Methode.
+
+```mermaid
+flowchart TD
+    S[start.mpauli.de<br/>108 Einträge] --> A[Authentik-geschützt]
+    S --> B[LAN-direkt]
+    S --> C[Bewusst offen / Split]
+    A --> A1[Native OIDC]
+    A --> A2[OIDC + Outpost-Gate]
+    A --> A3[Nahtloser Auto-Login]
+    A --> A4[Proxy-Gate + App-Login]
+    A --> A5[Gate = einzige Auth]
+    A --> A6[Netzwerk & Infrastruktur<br/>pfSense, UniFi, Switches, Cockpit]
+    B --> B1[Eigener Login<br/>pfSense, AdGuard, DSM, Node-RED, DVLS, Cisco]
+    B --> B2[Host-Apps SynNAS & KI02<br/>Gitea, Plex, Audiobookshelf, NZBHydra2, Qdrant]
+    B --> B3[IoT Tasmota VLAN12<br/>15 Geräte]
+    B --> B4[IoT ESP/WLED/Sonstige VLAN12]
+    B --> B5[Kein Login LAN-only]
+    C --> C1[Joplin, Pingvin]
+    C --> C2[Split-Access Grafana-Gäste]
+```
+
+**Datenquellen für die Pflege der Seite:** Authentik-Applications (`ak shell`, Proxy-/OAuth2-Provider), Hetzner-DNS-Zone, `/opt/sso-internal-hosts.txt` (intern-only-Flag), `docker ps` auf NUC-HA/SynNAS/KI02, K3s-LoadBalancer-Services, `nmap -sn 10.10.12.0/24` + HTTP-Probe für IoT (Tasmota-Name via `/cm?cmnd=Status 0`, WLED via `/json/info`).
+
+**Neue Gruppen (09.12.):** Netzwerk & Infrastruktur (Gate) · LAN-direkt · eigener Login · IoT Tasmota · IoT ESP/WLED/Sonstige · Host-Apps SynNAS & KI02 · Bewusst offen.
+
+**Bewusst nicht gelistet:** Dienste ohne Web-UI (Mosquitto, Ollama-API, Trino/MinIO, Docker-API-Proxy), abgelöste Dienste (Paperless/-AI) und aktuell gestoppte Container (siehe Befunde).
+
+**Befunde bei der Inventur (09.12.):**
+- SynNAS: viele Container stehen seit ~4 Wochen auf *Exited* (u. a. Homarr, Nextcloud, Open-WebUI, rsshub, ransomlook, MISP-Core, backup-dashboard, spiderfoot, hochzeit-web, Heimdall) — die zugehörigen Einträge auf der Startseite laufen ins Leere, bis die Container wieder gestartet werden.
+- SynNAS: `docker-api-proxy` exponiert die Docker-API unauthentifiziert auf :2375 (LAN) — Härtung empfohlen.
+- KI02: Open-WebUI (`itso-ki.mpauli.de`) wurde durch AnythingLLM ersetzt; Eintrag von der Startseite und aus CheckMK entfernt (Authentik-App `itso-ki` + DNS bestehen noch).
+- IoT: 10.10.12.6 (ESP mit `main.js`-UI) unidentifiziert, nicht gelistet.
+
+**Deployment:** Änderungen an `index.html` auf LXC200 (`pct exec 200`), vorher Backup `index.html.bak-<anlass>-<datum>`; Homarr-Kachel per SQLite (`app`-Tabelle, Backup `db.sqlite.bak-startupd-20261209`).
 
 ---
 
