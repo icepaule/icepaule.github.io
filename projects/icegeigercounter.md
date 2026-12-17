@@ -2,7 +2,7 @@
 layout: default
 title: IceGeigerCounter
 parent: Data & Tools
-nav_order: 20
+nav_order: 22
 ---
 
 # IceGeigerCounter
@@ -36,9 +36,10 @@ The system can record measurements locally even when no network connection is av
 
 Compared with the standard AHGSUP Geiger counter module, the enclosure provides space and mounting provisions for:
 
-- **ESP32-S3 based Heltec/HITT Wireless Tracker**
-- **SX1262 LoRa radio**
-- **UC6580 GNSS/GPS receiver**
+- **Heltec-V4-compatible LoRa board** (ESP32-S3, tested with the diymore LoRa V4 set)
+- **SX1262 LoRa radio** with on-board front end
+- **L76K GNSS/GPS module**
+- **0.96" OLED status display**
 - **microSD card module for offline measurement logging**
 - **dual 18650 battery shield**
 - **2 × replaceable 18650 Li-ion cells**
@@ -54,20 +55,16 @@ The Geiger module itself remains electrically and mechanically separate from the
 
 ### Data recorded by the system
 
-Depending on the firmware configuration, IceGeiger can record:
+Every 10 seconds the firmware records:
 
-- radiation pulse count
-- CPM – counts per minute
-- calculated radiation dose rate
+- timestamp (from GNSS, or NTP over Wi-Fi)
 - GPS latitude and longitude
-- GNSS timestamp
+- CPM – counts per minute (60 s sliding window) and the pulses of the last 10 s
 - satellite count
-- GNSS accuracy / HDOP
-- battery voltage
-- sequence number
-- system status
 
-Data can be stored on the microSD card and transmitted later when Wi-Fi or LoRaWAN becomes available.
+Live messages and LoRaWAN uplinks additionally carry status values such as battery voltage and sequence number. LoRaWAN uplinks also carry the peak CPM since the previous uplink, with its position and age.
+
+While the MQTT server is not reachable, records are stored in the internal flash and sent later. A microSD card, if fitted, keeps a second copy of the measurements as an archive.
 
 ### Home Assistant and mapping
 
@@ -79,7 +76,9 @@ Typical data flow:
 
 This makes it possible to display current radiation level, device position, battery level, measurement history and GPS-tagged radiation measurements on a map.
 
-Because the raw data is also stored locally, measurements are not lost when the device is temporarily outside Wi-Fi or LoRa coverage.
+Because the data is also stored locally, measurements are kept when the device is temporarily outside Wi-Fi coverage, as long as the device knows the time.
+
+A custom Home Assistant card shows the driven route on a map, colored by CPM, with day and time range filters. See [integrations/home-assistant](https://github.com/icepaule/IceGeigerCounter/blob/main/integrations/home-assistant/README.md).
 
 ### Enclosure design
 
@@ -129,14 +128,32 @@ The drone suspension point is also an experimental FDM-printed structure. Always
 
 ## V2 – aktueller Aufbau
 
+Stand Dezember 2026. Der zuerst eingesetzte HITT-Tracker V1.2 ging als Reklamation zurück. Seither läuft ein Heltec-V4-kompatibles Board. Details, Verkabelung und Testergebnisse: **[docs/v2/14-heltec-v4-umbau.md](https://github.com/icepaule/IceGeigerCounter/blob/main/docs/v2/14-heltec-v4-umbau.md)**.
+
 - **GC-1602-NANO** als eigenständige Geigerplattform mit Nano/LCD/Buzzer
-- gelieferter **HITT-Tracker V1.2** mit ESP32-S3-Familie, **SX1262** und **UC6580**
-- 2× wechselbare Samsung INR18650-25R
-- **integriertes duales 18650 Battery Shield**, real gemessen mit 100,2 × 48,0 mm
-- microSD für Offline-Routen
-- WLAN/MQTT für Livewerte und Backfill zuhause
-- EU868 LoRaWAN/ChirpStack für mobile Telemetrie bei Gateway-Abdeckung
-- kompaktes, gedichtetes Field Case mit Beta-Fenster + Schutzkappe
+- **diymore LoRa V4** (Heltec-V4-kompatibel): ESP32-S3, **SX1262**, OLED 0,96", **L76K**-GNSS
+- dualer 18650-Halter als Stromversorgung
+- microSD-Modul (3,3 V) als Archiv
+- Aufzeichnung im internen Flash, wenn MQTT nicht erreichbar ist, mit automatischem Nachsenden
+- WLAN/MQTT zuhause, optional zweites WLAN (Handy-Hotspot), Uhrzeit per NTP oder GNSS
+- EU868 LoRaWAN/ChirpStack mit Spitzenwert im Paket
+- Strahlungskarte in Home Assistant
+
+| GC-1602 / SD-Modul | Heltec V4 |
+|---|---|
+| GC `INT` (über 150 kΩ) | GPIO6 |
+| GC `GND`, SD `GND` | GND |
+| GC `5V` | nicht anschließen |
+| SD `VCC` | 3V3 |
+| SD `SCK` / `MOSI` / `MISO` / `CS` | GPIO47 / 48 / 33 / 4 |
+
+Bauen und Flashen (`PartitionScheme=fatflash` ist für den Flash-Log nötig):
+
+```bash
+arduino-cli compile --fqbn "Heltec-esp32:esp32:heltec_wifi_lora_32_V4:CDCOnBoot=cdc,PartitionScheme=fatflash" firmware/icegeiger_v2
+```
+
+Das Gehäuse unter `hardware/v2/` entstand vor dem Boardwechsel. Die Passform mit dem V4-Board ist hier nicht dokumentiert.
 
 ![Field Case](https://raw.githubusercontent.com/icepaule/IceGeigerCounter/main/docs/v2/images/field_case_v151_assembled.png)
 
@@ -149,8 +166,10 @@ Amazon: https://amzn.eu/d/0cK2H3rO
 ```mermaid
 flowchart LR
   GM[GM-Rohr] --> GC[GC-1602-NANO]
-  GC -->|INT, FALLING, Pegelteiler| T[HITT Tracker V1.2]
-  T --> SD[microSD]
+  GC -->|INT über 150 kOhm| T[Heltec V4]
+  T --> SD[microSD Archiv]
+  T --> FL[Flash-Log]
+  FL -->|Nachsenden| MQ
   T -->|WLAN MQTT| MQ[Mosquitto]
   T -->|EU868 LoRaWAN| GW[Gateway]
   GW --> CS[ChirpStack]
@@ -158,9 +177,13 @@ flowchart LR
   MQ --> BR[IceGeiger Bridge]
   BR --> HA[Home Assistant]
   BR --> DB[InfluxDB/Grafana]
+  BR --> TR[(SQLite Track)]
+  TR --> MAP[HA-Strahlungskarte]
 ```
 
 ## Dokumentation
+
+Die Kapitel 1 bis 12 beschreiben den ursprünglichen Aufbau mit dem HITT-Tracker. Wo sie abweichen, gilt Kapitel 14.
 
 1. [BOM](https://github.com/icepaule/IceGeigerCounter/blob/main/docs/v2/01-bom.md)
 2. [Elektrik](https://github.com/icepaule/IceGeigerCounter/blob/main/docs/v2/02-electrical-wiring.md)
@@ -177,7 +200,8 @@ flowchart LR
 11. [Schuppenbetrieb](https://github.com/icepaule/IceGeigerCounter/blob/main/docs/v2/11-shed-operation.md)
 12. [Quellen](https://github.com/icepaule/IceGeigerCounter/blob/main/docs/v2/12-sources.md)
 13. [Validierungsstatus](https://github.com/icepaule/IceGeigerCounter/blob/main/docs/v2/13-validation-status.md)
-14. [Sicherheitsregeln & Strahlungsgrundlagen (Einheiten, Grenzwerte, Entladen der Hochspannung)](https://github.com/icepaule/IceGeigerCounter/blob/main/docs/07-safety-and-radiation-basics.md)
+14. **[Umbau auf Heltec V4 (aktueller Stand)](https://github.com/icepaule/IceGeigerCounter/blob/main/docs/v2/14-heltec-v4-umbau.md)**
+15. [Sicherheitsregeln & Strahlungsgrundlagen (Einheiten, Grenzwerte, Entladen der Hochspannung)](https://github.com/icepaule/IceGeigerCounter/blob/main/docs/07-safety-and-radiation-basics.md)
 
 ## CAD
 
