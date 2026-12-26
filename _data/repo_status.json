@@ -420,13 +420,6 @@
     "status": "auto_updated"
   },
   {
-    "name": "IceSSO",
-    "description": "",
-    "pushed_at": "2026-12-09T11:45:00Z",
-    "doc_file": "icesso.md",
-    "status": "auto_updated"
-  },
-  {
     "name": "IceTimereport",
     "description": "",
     "pushed_at": "2026-06-03T08:15:49Z",
