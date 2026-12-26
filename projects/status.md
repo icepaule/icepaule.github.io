@@ -10,7 +10,7 @@ nav_order: 99
 Automated documentation & security scanning status.
 {: .fs-6 .fw-300 }
 
-*Last updated: 2026-12-25 03:04 UTC*
+*Last updated: 2026-12-26 03:03 UTC*
 
 ---
 
@@ -41,7 +41,7 @@ flowchart LR
 
 ## Documentation Coverage
 
-**72 repos** documented: 3 curated, 63 auto-generated.
+**71 repos** documented: 3 curated, 62 auto-generated.
 
 | Repo | Description | Status | Doc Page |
 |:-----|:------------|:-------|:---------|
@@ -105,7 +105,6 @@ flowchart LR
 | [IceRansomlook](https://github.com/icepaule/IceRansomlook) |  | Auto | [View](iceransomlook.html) |
 | [IceSeller](https://github.com/icepaule/IceSeller) |  | Auto | [View](iceseller.html) |
 | [IceSpider](https://github.com/icepaule/IceSpider) |  | Auto | [View](icespider.html) |
-| [IceSSO](https://github.com/icepaule/IceSSO) |  | Auto | [View](icesso.html) |
 | [IceTimereport](https://github.com/icepaule/IceTimereport) |  | Auto | [View](icetimereport.html) |
 | [IceTravelAP](https://github.com/icepaule/IceTravelAP) |  | Auto | [View](icetravelap.html) |
 | [IceUseCaseTesting](https://github.com/icepaule/IceUseCaseTesting) |  | Auto | [View](iceusecasetesting.html) |
@@ -124,9 +123,9 @@ flowchart LR
 
 | Metric | Value |
 |:-------|:------|
-| Last Scan | 2026-12-25 |
-| Repos Scanned | 72 |
-| Clean Repos | 64 |
+| Last Scan | 2026-12-26 |
+| Repos Scanned | 71 |
+| Clean Repos | 63 |
 | Repos with Findings | 8 |
 | Total Findings | 55 |
 | Verified Findings | 0 |
@@ -134,7 +133,7 @@ flowchart LR
 
 ```mermaid
 pie title Repository Security Status
-    "Clean" : 64
+    "Clean" : 63
     "Findings" : 8
 ```
 
