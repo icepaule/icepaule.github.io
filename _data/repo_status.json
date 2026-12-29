@@ -273,6 +273,13 @@
     "status": "auto_updated"
   },
   {
+    "name": "IceLagebild",
+    "description": "",
+    "pushed_at": "2026-12-28T16:02:05Z",
+    "doc_file": "icelagebild.md",
+    "status": "auto_created"
+  },
+  {
     "name": "IceMailArchive",
     "description": "Self-hosted Email-Archivierung mit OpenArchiver, Proton Bridge, Maildrop und Windows-Integration",
     "pushed_at": "2026-02-21T11:46:20Z",

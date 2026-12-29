@@ -10,7 +10,7 @@ nav_order: 99
 Automated documentation & security scanning status.
 {: .fs-6 .fw-300 }
 
-*Last updated: 2026-12-28 03:04 UTC*
+*Last updated: 2026-12-29 03:04 UTC*
 
 ---
 
@@ -41,7 +41,7 @@ flowchart LR
 
 ## Documentation Coverage
 
-**71 repos** documented: 3 curated, 62 auto-generated.
+**72 repos** documented: 3 curated, 63 auto-generated.
 
 | Repo | Description | Status | Doc Page |
 |:-----|:------------|:-------|:---------|
@@ -84,6 +84,7 @@ flowchart LR
 | [IceIPhoneRemote](https://github.com/icepaule/IceIPhoneRemote) |  | Auto | [View](iceiphoneremote.html) |
 | [IceITSOAI](https://github.com/icepaule/IceITSOAI) |  | Auto | [View](iceitsoai.html) |
 | [IceLaborVPN](https://github.com/icepaule/IceLaborVPN) | Secure Zero-Trust Remote Access Gateway for Malware Analysis | Auto | [View](icelaborvpn.html) |
+| [IceLagebild](https://github.com/icepaule/IceLagebild) |  | Auto | [View](icelagebild.html) |
 | [IceMailArchive](https://github.com/icepaule/IceMailArchive) | Self-hosted Email-Archivierung mit OpenArchiver, Proton Brid | Auto | [View](icemailarchive.html) |
 | [IceMark5](https://github.com/icepaule/IceMark5) |  | Auto | [View](icemark5.html) |
 | [IceMatrix](https://github.com/icepaule/IceMatrix) |  | Curated | [View](icematrix.html) |
@@ -123,9 +124,9 @@ flowchart LR
 
 | Metric | Value |
 |:-------|:------|
-| Last Scan | 2026-12-28 |
-| Repos Scanned | 71 |
-| Clean Repos | 63 |
+| Last Scan | 2026-12-29 |
+| Repos Scanned | 72 |
+| Clean Repos | 64 |
 | Repos with Findings | 8 |
 | Total Findings | 55 |
 | Verified Findings | 0 |
@@ -133,7 +134,7 @@ flowchart LR
 
 ```mermaid
 pie title Repository Security Status
-    "Clean" : 63
+    "Clean" : 64
     "Findings" : 8
 ```
 
