@@ -84,13 +84,6 @@
     "status": "auto_updated"
   },
   {
-    "name": "Ice-Leak-Monitoring",
-    "description": "",
-    "pushed_at": "2026-07-31T16:47:31Z",
-    "doc_file": "ice-leak-monitoring.md",
-    "status": "curated"
-  },
-  {
     "name": "Ice-LLM-router",
     "description": "",
     "pushed_at": "2026-07-31T17:09:12Z",
@@ -312,13 +305,6 @@
     "description": "",
     "pushed_at": "2026-07-31T16:59:22Z",
     "doc_file": "icemultigpuai.md",
-    "status": "auto_updated"
-  },
-  {
-    "name": "IceOSINT",
-    "description": "",
-    "pushed_at": "2026-07-31T20:48:57Z",
-    "doc_file": "iceosint.md",
     "status": "auto_updated"
   },
   {
