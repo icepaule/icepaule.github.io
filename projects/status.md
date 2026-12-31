@@ -10,7 +10,7 @@ nav_order: 99
 Automated documentation & security scanning status.
 {: .fs-6 .fw-300 }
 
-*Last updated: 2026-12-30 03:04 UTC*
+*Last updated: 2026-12-31 03:03 UTC*
 
 ---
 
@@ -41,7 +41,7 @@ flowchart LR
 
 ## Documentation Coverage
 
-**72 repos** documented: 3 curated, 63 auto-generated.
+**70 repos** documented: 2 curated, 62 auto-generated.
 
 | Repo | Description | Status | Doc Page |
 |:-----|:------------|:-------|:---------|
@@ -122,9 +122,9 @@ flowchart LR
 
 | Metric | Value |
 |:-------|:------|
-| Last Scan | 2026-12-30 |
-| Repos Scanned | 72 |
-| Clean Repos | 64 |
+| Last Scan | 2026-12-31 |
+| Repos Scanned | 70 |
+| Clean Repos | 62 |
 | Repos with Findings | 8 |
 | Total Findings | 55 |
 | Verified Findings | 0 |
@@ -132,7 +132,7 @@ flowchart LR
 
 ```mermaid
 pie title Repository Security Status
-    "Clean" : 64
+    "Clean" : 62
     "Findings" : 8
 ```
 

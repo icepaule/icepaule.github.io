@@ -2,7 +2,7 @@
 layout: default
 title: IceLagebild
 parent: Data & Tools
-nav_order: 40
+nav_order: 47
 ---
 
 # IceLagebild
@@ -14,6 +14,8 @@ nav_order: 40
 **IceLagebild**
 
 {% raw %}
+![IceLagebild](https://raw.githubusercontent.com/icepaule/IceLagebild/main/docs/social/titel.png)
+
 Tägliches Cyber- und Sicherheitslagebild aus öffentlichen Telegram-Kanälen, amtlichen Warnungen und RSS-Feeds:
 Suchindex mit Dashboard (Wazuh Dashboard oder OpenSearch Dashboards) und eine gestaltete Lage-Mail.
 

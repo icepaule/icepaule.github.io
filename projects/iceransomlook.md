@@ -2,7 +2,7 @@
 layout: default
 title: IceRansomlook
 parent: Data & Tools
-nav_order: 39
+nav_order: 46
 ---
 
 # IceRansomlook
@@ -14,6 +14,8 @@ nav_order: 39
 **IceRansomlook**
 
 {% raw %}
+![IceRansomlook](https://raw.githubusercontent.com/icepaule/IceRansomlook/main/docs/social/titel.png)
+
 Vollständige Dokumentation und Overlay für die selbst gehostete **[RansomLook](https://github.com/RansomLook/RansomLook)**-Instanz im Heimnetz (Synology „SynNAS“), inklusive stündlichem **MISP-Feed** neuer Leak-Site-Posts.
 
 Ziel: Geht die Instanz kaputt, lässt sie sich mit diesem Repo **Schritt für Schritt** wieder aufbauen – ohne dass Zugangsdaten im Repo stehen.

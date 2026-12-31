@@ -2,7 +2,7 @@
 layout: default
 title: Ice-USB-Witness-Bridge
 parent: Data & Tools
-nav_order: 28
+nav_order: 43
 ---
 
 # Ice-USB-Witness-Bridge
@@ -14,6 +14,8 @@ nav_order: 28
 **Ice-USB-Witness-Bridge**
 
 {% raw %}
+![Ice-USB-Witness-Bridge](https://raw.githubusercontent.com/icepaule/Ice-USB-Witness-Bridge/main/docs/social/titel.png)
+
 Ein eigenständiges, Teensy-4.1-basiertes Gerät für forensische Begleitprotokollierung und USB-Geräte-Triage — unabhängig, manipulationssicher und ohne Abhängigkeit von einem Heim- oder Firmennetz.
 
 > **Status:** Firmware-Grundgerüst läuft auf echter Teensy-4.1-Hardware (Sitzungssteuerung, Hash-Chain, SD-Log, verifiziert). GPS/PPS, Secure Element und die USB-Hub-Triage sind noch nicht umgesetzt.

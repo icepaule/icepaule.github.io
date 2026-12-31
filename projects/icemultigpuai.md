@@ -2,7 +2,7 @@
 layout: default
 title: IceMultiGPUAI
 parent: Data & Tools
-nav_order: 49
+nav_order: 14
 ---
 
 # IceMultiGPUAI
@@ -14,11 +14,29 @@ nav_order: 49
 **IceMultiGPUAI**
 
 {% raw %}
+![IceMultiGPUAI](https://raw.githubusercontent.com/icepaule/IceMultiGPUAI/main/docs/social/titel.png)
+
 Vollständige, faktenbasierte Setup‑ und **Disaster‑Recovery‑Dokumentation** des Hosts **KI02**: einer HP Z440 Workstation mit **2× NVIDIA RTX 3060 (24 GB VRAM gesamt)**, die als lokaler Multi‑LLM‑ / Multi‑GPU‑Server (Ollama) plus diverse KI‑Dienste betrieben wird. KI02 hat das alte „KI01" abgelöst und dessen IP `10.10.0.210` übernommen.
 
 > **Zweck:** Aus diesem Repo lässt sich der Host im Katastrophenfall **Schritt für Schritt vollständig wiederherstellen**. Siehe **[docs/07-disaster-recovery.md](https://github.com/icepaule/IceMultiGPUAI/blob/main/docs/07-disaster-recovery.md)**.
 
 > ⚠️ **Keine Geheimnisse im Repo.** Passwörter, Tokens und Schlüssel sind bewusst **nicht** enthalten und im Text durch `<PLATZHALTER>` ersetzt. Interne RFC‑1918‑IPs sind enthalten, weil sie für die Wiederherstellung benötigt werden.
+
+---
+
+## Aktueller Stand (2026-12-30)
+
+Die Tabellen weiter unten beschreiben den Aufbau vom 2026-06-27. Seitdem hat sich geändert:
+
+| Bereich | Heute |
+|---|---|
+| OS | Ubuntu 24.04.5 LTS |
+| Ollama | 0.40.25, 16 Modell-Tags |
+| Hauptmodell | `ki02-main` (Qwen 3.5, 27B, Q4_K_M; Text, Bild, Tools, Thinking), Kontext 64k |
+| Dienste (Auswahl) | AnythingLLM, Open WebUI, OpenHands, Qdrant, SearXNG |
+| Überwachung | Home-Assistant-Ansicht „Lokale KI“ |
+
+![Home Assistant: Status der lokalen KI](https://raw.githubusercontent.com/icepaule/IceMultiGPUAI/main/docs/social/ki02-homeassistant.png)
 
 ---
 

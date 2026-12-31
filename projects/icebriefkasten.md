@@ -2,7 +2,7 @@
 layout: default
 title: IceBriefkasten
 parent: Data & Tools
-nav_order: 31
+nav_order: 42
 ---
 
 # IceBriefkasten
@@ -14,6 +14,8 @@ nav_order: 31
 **IceBriefkasten**
 
 {% raw %}
+![IceBriefkasten](https://raw.githubusercontent.com/icepaule/IceBriefkasten/main/docs/social/titel.png)
+
 Solar-/akkubetriebener ESP32-CAM am Briefkasten, der stündlich zwischen 08:00 und 22:00 Uhr
 ein Foto macht und per Bildvergleich gegen ein Referenzbild ("leerer Briefkasten") erkennt,
 ob Post eingeworfen wurde. Ergebnis geht per MQTT/Home-Assistant-Discovery in HA, inkl.

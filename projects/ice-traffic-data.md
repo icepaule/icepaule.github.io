@@ -2,7 +2,7 @@
 layout: default
 title: Ice-Traffic-Data
 parent: Data & Tools
-nav_order: 43
+nav_order: 11
 ---
 
 # Ice-Traffic-Data
@@ -14,6 +14,8 @@ nav_order: 43
 **Ice-Traffic-Data**
 
 {% raw %}
+![Ice-Traffic-Data](https://raw.githubusercontent.com/icepaule/Ice-Traffic-Data/main/docs/social/titel.png)
+
 Mobiler Empfang von **C-ITS / ITS-G5 (802.11p)** Verkehrsdaten im Auto – Ampeldaten (SPATEM/MAPEM), Fahrzeugmeldungen (CAM) und Gefahrenmeldungen (DENM) – mit zwei günstigen ESP32-Boards und Anzeige über das iPhone.
 
 > **Status (28.11.2026):** Firmware (C5, C3, GPS-LoRa-Knoten) und Decoder laufen auf echter Hardware. Erste **echte ITS-G5-Pakete** wurden empfangen (89 signierte CAM eines Pkw, −89 bis −79 dBm, im Stand). Neu: automatische Abholung des Mitschnitts im Heim-WLAN ([25](https://github.com/icepaule/Ice-Traffic-Data/blob/main/docs/25-automatische-abholung.md)), Dashboard-Anzeige des Auto-Knotens per LoRa und eigener Menüpunkt in Home Assistant. Offene Punkte: [docs/07-offene-punkte.md](https://github.com/icepaule/Ice-Traffic-Data/blob/main/docs/07-offene-punkte.md). Noch offen: ein vollständiger Mitschnitt einer Fahrt (die Fahrt vom 27.11. ging verloren), Upload großer Dateien ungetestet. Auch als Webseite: <https://icepaule.github.io/Ice-Traffic-Data/>

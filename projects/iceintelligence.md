@@ -2,7 +2,7 @@
 layout: default
 title: IceIntelligence
 parent: Security & Malware Analysis
-nav_order: 7
+nav_order: 6
 ---
 
 # IceIntelligence
@@ -14,6 +14,8 @@ nav_order: 7
 **IceIntelligence**
 
 {% raw %}
+![IceIntelligence](https://raw.githubusercontent.com/icepaule/IceIntelligence/main/docs/social/titel.png)
+
 ## Project Overview
 
 IceIntelligence is a powerful, self-hosted AI orchestration platform designed to enhance your productivity and insights, especially in sensitive domains like cybersecurity and financial document management. Built with a focus on data privacy and local processing, it leverages Large Language Models (LLMs) via Ollama, integrates with your personal documents (RAG), performs controlled internet research, and automates document classification and tagging with Paperless-NGX.
