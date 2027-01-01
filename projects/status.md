@@ -10,7 +10,7 @@ nav_order: 99
 Automated documentation & security scanning status.
 {: .fs-6 .fw-300 }
 
-*Last updated: 2026-12-31 03:03 UTC*
+*Last updated: 2027-01-01 03:04 UTC*
 
 ---
 
@@ -41,7 +41,7 @@ flowchart LR
 
 ## Documentation Coverage
 
-**70 repos** documented: 2 curated, 62 auto-generated.
+**72 repos** documented: 3 curated, 63 auto-generated.
 
 | Repo | Description | Status | Doc Page |
 |:-----|:------------|:-------|:---------|
@@ -57,6 +57,7 @@ flowchart LR
 | [Ice-IR-Plattform](https://github.com/icepaule/Ice-IR-Plattform) |  | Auto | [View](ice-ir-plattform.html) |
 | [Ice-Kubernetes](https://github.com/icepaule/Ice-Kubernetes) |  | Auto | [View](ice-kubernetes.html) |
 | [Ice-KVM-Bridge](https://github.com/icepaule/Ice-KVM-Bridge) | ESP32-S3 USB-Host-zu-WiFi-Bridge: Notfall-Fernkonsole für Ge | Auto | [View](ice-kvm-bridge.html) |
+| [Ice-Leak-Monitoring](https://github.com/icepaule/Ice-Leak-Monitoring) |  | Curated | [View](ice-leak-monitoring.html) |
 | [Ice-LLM-router](https://github.com/icepaule/Ice-LLM-router) |  | Auto | [View](ice-llm-router.html) |
 | [Ice-MTastik](https://github.com/icepaule/Ice-MTastik) | My Meshtastik setup | Auto | [View](ice-mtastik.html) |
 | [Ice-SEC-cli](https://github.com/icepaule/Ice-SEC-cli) |  | Auto | [View](ice-sec-cli.html) |
@@ -89,6 +90,7 @@ flowchart LR
 | [IceMatrix](https://github.com/icepaule/IceMatrix) |  | Curated | [View](icematrix.html) |
 | [IceMeshCore](https://github.com/icepaule/IceMeshCore) |  | Auto | [View](icemeshcore.html) |
 | [IceMultiGPUAI](https://github.com/icepaule/IceMultiGPUAI) |  | Auto | [View](icemultigpuai.html) |
+| [IceOSINT](https://github.com/icepaule/IceOSINT) |  | Auto | [View](iceosint.html) |
 | [IcePaperlessAI](https://github.com/icepaule/IcePaperlessAI) |  | Auto | [View](icepaperlessai.html) |
 | [IcePhotos](https://github.com/icepaule/IcePhotos) |  | Auto | [View](icephotos.html) |
 | [IcePlantWatering](https://github.com/icepaule/IcePlantWatering) |  | Auto | [View](iceplantwatering.html) |
@@ -122,9 +124,9 @@ flowchart LR
 
 | Metric | Value |
 |:-------|:------|
-| Last Scan | 2026-12-31 |
-| Repos Scanned | 70 |
-| Clean Repos | 62 |
+| Last Scan | 2027-01-01 |
+| Repos Scanned | 72 |
+| Clean Repos | 64 |
 | Repos with Findings | 8 |
 | Total Findings | 55 |
 | Verified Findings | 0 |
@@ -132,7 +134,7 @@ flowchart LR
 
 ```mermaid
 pie title Repository Security Status
-    "Clean" : 62
+    "Clean" : 64
     "Findings" : 8
 ```
 

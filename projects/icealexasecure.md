@@ -2,7 +2,7 @@
 layout: default
 title: IceAlexaSecure
 parent: Data & Tools
-nav_order: 44
+nav_order: 28
 ---
 
 # IceAlexaSecure
@@ -14,6 +14,8 @@ nav_order: 44
 **IceAlexaSecure**
 
 {% raw %}
+![IceAlexaSecure](https://raw.githubusercontent.com/icepaule/IceAlexaSecure/main/docs/social/titel.png)
+
 Netzwerk-Isolation und Datenschutz-Härtung für Amazon-Alexa-Geräte im Heimnetz, plus Hobby-Forschung zu Root-Zugriff auf Echo-Hardware.
 
 Zwei unabhängige Teilprojekte:

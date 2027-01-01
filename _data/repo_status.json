@@ -84,6 +84,13 @@
     "status": "auto_updated"
   },
   {
+    "name": "Ice-Leak-Monitoring",
+    "description": "",
+    "pushed_at": "2026-12-31T15:40:03Z",
+    "doc_file": "ice-leak-monitoring.md",
+    "status": "curated"
+  },
+  {
     "name": "Ice-LLM-router",
     "description": "",
     "pushed_at": "2026-07-31T17:09:12Z",
@@ -135,7 +142,7 @@
   {
     "name": "IceAlexaSecure",
     "description": "",
-    "pushed_at": "2026-07-31T17:10:38Z",
+    "pushed_at": "2026-12-31T15:46:01Z",
     "doc_file": "icealexasecure.md",
     "status": "auto_updated"
   },
@@ -247,7 +254,7 @@
   {
     "name": "IceIPhoneRemote",
     "description": "",
-    "pushed_at": "2026-12-30T17:17:32Z",
+    "pushed_at": "2026-12-31T15:36:19Z",
     "doc_file": "iceiphoneremote.md",
     "status": "auto_updated"
   },
@@ -268,7 +275,7 @@
   {
     "name": "IceLagebild",
     "description": "",
-    "pushed_at": "2026-12-30T17:30:18Z",
+    "pushed_at": "2026-12-31T15:25:57Z",
     "doc_file": "icelagebild.md",
     "status": "auto_updated"
   },
@@ -303,8 +310,15 @@
   {
     "name": "IceMultiGPUAI",
     "description": "",
-    "pushed_at": "2026-12-30T17:17:40Z",
+    "pushed_at": "2026-12-31T15:40:08Z",
     "doc_file": "icemultigpuai.md",
+    "status": "auto_updated"
+  },
+  {
+    "name": "IceOSINT",
+    "description": "",
+    "pushed_at": "2026-12-31T15:00:41Z",
+    "doc_file": "iceosint.md",
     "status": "auto_updated"
   },
   {
@@ -366,7 +380,7 @@
   {
     "name": "IcePorge-Malware-RAG",
     "description": "LLM-powered malware analysis using RAG and vector databases",
-    "pushed_at": "2026-07-31T16:31:18Z",
+    "pushed_at": "2026-12-31T15:48:49Z",
     "doc_file": "iceporge-malware-rag.md",
     "status": "auto_updated"
   },
@@ -394,7 +408,7 @@
   {
     "name": "IceRansomlook",
     "description": "",
-    "pushed_at": "2026-12-30T17:17:29Z",
+    "pushed_at": "2026-12-31T15:39:59Z",
     "doc_file": "iceransomlook.md",
     "status": "auto_updated"
   },

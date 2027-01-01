@@ -2,7 +2,7 @@
 layout: default
 title: Ice-SEC-cli
 parent: Data & Tools
-nav_order: 37
+nav_order: 10
 ---
 
 # Ice-SEC-cli
