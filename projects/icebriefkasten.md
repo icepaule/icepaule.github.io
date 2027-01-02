@@ -2,7 +2,7 @@
 layout: default
 title: IceBriefkasten
 parent: Data & Tools
-nav_order: 44
+nav_order: 28
 ---
 
 # IceBriefkasten
@@ -15,6 +15,10 @@ nav_order: 44
 
 {% raw %}
 ![IceBriefkasten](https://raw.githubusercontent.com/icepaule/IceBriefkasten/main/docs/social/titel.png)
+
+> **Hinweis:** Das hier beschriebene Power-Gating (DS3231 + MOSFET, zwischen den Fotos stromlos) ist ein
+> **geplanter Aufbau** und noch nicht umgesetzt. Aktuell hängt die Kamera dauerhaft an einer eigenen
+> Stromversorgung, die 18650-Akkus dienen als Backup.
 
 Solar-/akkubetriebener ESP32-CAM am Briefkasten, der stündlich zwischen 08:00 und 22:00 Uhr
 ein Foto macht und per Bildvergleich gegen ein Referenzbild ("leerer Briefkasten") erkennt,
@@ -46,7 +50,7 @@ ab. Der ESP bootet stündlich komplett neu und ist danach komplett stromlos — 
 Deep-Sleep-Leck, kein Powerbank-Autoshutoff-Risiko. Die RTC übernimmt auch das
 08–22-Uhr-Zeitfenster.
 
-## Architektur
+## Architektur (geplanter Aufbau)
 
 ```mermaid
 sequenceDiagram
@@ -107,6 +111,7 @@ sequenceDiagram
 ## Status
 
 🚧 DS3231/MOSFET-Teile noch nicht bestellt, daher noch kein Power-Gating-Aufbau.
+🔌 Stand 01.01.2027: dauerhaft an eigener Stromversorgung, Akkus als Backup.
 **Der Testbetrieb (`esp32cam_test`) läuft seit 23.08.2026 komplett end-to-end**,
 inkl. Node-RED-Flow (live deployt) und Diff-Ergebnis-Rückgabe an die Test-GUI.
 

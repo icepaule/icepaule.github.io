@@ -10,7 +10,7 @@ nav_order: 99
 Automated documentation & security scanning status.
 {: .fs-6 .fw-300 }
 
-*Last updated: 2027-01-01 03:04 UTC*
+*Last updated: 2027-01-02 03:04 UTC*
 
 ---
 
@@ -41,7 +41,7 @@ flowchart LR
 
 ## Documentation Coverage
 
-**72 repos** documented: 3 curated, 63 auto-generated.
+**76 repos** documented: 3 curated, 67 auto-generated.
 
 | Repo | Description | Status | Doc Page |
 |:-----|:------------|:-------|:---------|
@@ -76,6 +76,7 @@ flowchart LR
 | [IceDataEmphasise](https://github.com/icepaule/IceDataEmphasise) |  | Auto | [View](icedataemphasise.html) |
 | [IceDeck](https://github.com/icepaule/IceDeck) |  | Auto | [View](icedeck.html) |
 | [IceDHCP](https://github.com/icepaule/IceDHCP) |  | No README | - |
+| [IceDNSShield](https://github.com/icepaule/IceDNSShield) | DNS-Abwehr mit AdGuard Home, MISP und Wazuh: Blockseite mit  | Auto | [View](icednsshield.html) |
 | [IceDrone](https://github.com/icepaule/IceDrone) |  | Auto | [View](icedrone.html) |
 | [IceGeigerCounter](https://github.com/icepaule/IceGeigerCounter) |  | Auto | [View](icegeigercounter.html) |
 | [IceHermine3D](https://github.com/icepaule/IceHermine3D) | THW Hermine 3D-Druck-Kanal: Download, Kategorisierung und HT | Auto | [View](icehermine3d.html) |
@@ -83,9 +84,11 @@ flowchart LR
 | [IceIntelligence](https://github.com/icepaule/IceIntelligence) |  | Auto | [View](iceintelligence.html) |
 | [IceIPhoneRemote](https://github.com/icepaule/IceIPhoneRemote) |  | Auto | [View](iceiphoneremote.html) |
 | [IceITSOAI](https://github.com/icepaule/IceITSOAI) |  | Auto | [View](iceitsoai.html) |
+| [IceKIWatch](https://github.com/icepaule/IceKIWatch) | Monitoring für lokale KI-Agenten: Befehle, Verbindungen, Geh | Auto | [View](icekiwatch.html) |
 | [IceLaborVPN](https://github.com/icepaule/IceLaborVPN) | Secure Zero-Trust Remote Access Gateway for Malware Analysis | Auto | [View](icelaborvpn.html) |
 | [IceLagebild](https://github.com/icepaule/IceLagebild) |  | Auto | [View](icelagebild.html) |
 | [IceMailArchive](https://github.com/icepaule/IceMailArchive) | Self-hosted Email-Archivierung mit OpenArchiver, Proton Brid | Auto | [View](icemailarchive.html) |
+| [IceMalwareBoard](https://github.com/icepaule/IceMalwareBoard) | MWcrawler-Sample-Metadaten als Dashboard in Wazuh/OpenSearch | Auto | [View](icemalwareboard.html) |
 | [IceMark5](https://github.com/icepaule/IceMark5) |  | Auto | [View](icemark5.html) |
 | [IceMatrix](https://github.com/icepaule/IceMatrix) |  | Curated | [View](icematrix.html) |
 | [IceMeshCore](https://github.com/icepaule/IceMeshCore) |  | Auto | [View](icemeshcore.html) |
@@ -104,6 +107,7 @@ flowchart LR
 | [IcePorge-MWDB-Stack](https://github.com/icepaule/IcePorge-MWDB-Stack) | MWDB-core with Karton orchestration for malware sample manag | Auto | [View](iceporge-mwdb-stack.html) |
 | [IceProxmoxBackup](https://github.com/icepaule/IceProxmoxBackup) |  | Auto | [View](iceproxmoxbackup.html) |
 | [IceRansomlook](https://github.com/icepaule/IceRansomlook) |  | Auto | [View](iceransomlook.html) |
+| [IceSecretBroker](https://github.com/icepaule/IceSecretBroker) | KI-Agenten nutzen Passwörter aus Infisical, ohne sie zu sehe | Auto | [View](icesecretbroker.html) |
 | [IceSeller](https://github.com/icepaule/IceSeller) |  | Auto | [View](iceseller.html) |
 | [IceSpider](https://github.com/icepaule/IceSpider) |  | Auto | [View](icespider.html) |
 | [IceTimereport](https://github.com/icepaule/IceTimereport) |  | Auto | [View](icetimereport.html) |
@@ -124,9 +128,9 @@ flowchart LR
 
 | Metric | Value |
 |:-------|:------|
-| Last Scan | 2027-01-01 |
-| Repos Scanned | 72 |
-| Clean Repos | 64 |
+| Last Scan | 2027-01-02 |
+| Repos Scanned | 76 |
+| Clean Repos | 68 |
 | Repos with Findings | 8 |
 | Total Findings | 55 |
 | Verified Findings | 0 |
@@ -134,7 +138,7 @@ flowchart LR
 
 ```mermaid
 pie title Repository Security Status
-    "Clean" : 64
+    "Clean" : 68
     "Findings" : 8
 ```
 
